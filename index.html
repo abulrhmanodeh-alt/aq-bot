@@ -3,85 +3,290 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AQ BOT — بوت سيرفرك العام</title>
-<meta name="description" content="AQ BOT: تذاكر، رتب، ترحيب، حماية، مستويات، فعاليات وداش بورد كامل لسيرفرك في الديسكورد.">
-<meta name="theme-color" content="#0b0e17">
-<meta property="og:title" content="AQ BOT — بوت سيرفرك العام">
-<meta property="og:description" content="تذاكر، رتب، ترحيب، حماية، مستويات، فعاليات وداش بورد كامل.">
+<title>AQ BOT — بوت سيرفرك</title>
+<meta name="description" content="AQ BOT: تذاكر، رتب، ترحيب، حماية، مستويات وفعاليات، مع داش بورد تتحكم منه بكل شي.">
+<meta name="theme-color" content="#f4efe6">
+<meta property="og:title" content="AQ BOT — بوت سيرفرك">
 <meta property="og:locale" content="ar_SA">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🤖%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%234b6cf7'/%3E%3Ctext x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='Arial' font-weight='900'%3EAQ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{--paper:#f4efe6;--paper-2:#ebe3d5;--ink:#16161d;--ink-2:#4a4a57;--ink-3:#85838c;--blue:#4b6cf7;--cyan:#33d6f5;--pink:#ff6fae;--yellow:#ffd23f;--line:#16161d;--ds:#313338;--ds2:#2b2d31;--ds3:#1e1f22;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:Lalezar,"IBM Plex Sans Arabic",sans-serif;font-weight:400;line-height:1.15;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;border:2.5px solid var(--line);border-radius:14px;padding:12px 20px;background:#fff;box-shadow:4px 4px 0 var(--line);transition:transform .15s var(--ease),box-shadow .15s var(--ease);cursor:pointer;font-family:inherit;font-size:16px;color:var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--line)}}
+.btn.blue{background:var(--blue);color:#fff}
+.btn .ic{width:20px;height:20px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:Lalezar;font-size:28px}
+.brand .b{width:46px;height:46px;border:2.5px solid var(--line);border-radius:12px;background:var(--yellow);display:grid;place-items:center;box-shadow:3px 3px 0 var(--line);overflow:hidden}
+.nav nav{display:flex;gap:22px;font-weight:600;color:var(--ink-2)}
+@media (max-width:760px){.nav nav{display:none}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:30px 0 60px}
+.hero h1{font-size:clamp(46px,7.5vw,92px)}
+.hero h1 .hl{background:var(--yellow);padding:0 .15em;border-radius:10px;box-shadow:4px 4px 0 var(--line);display:inline-block;transform:rotate(-1.5deg)}
+.hero p{font-size:19px;color:var(--ink-2);max-width:520px;margin:18px 0 28px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:30px;margin-top:34px}
+.stats div{font-size:14px;color:var(--ink-3)}
+.stats b{display:block;font-family:Lalezar;font-size:34px;color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+.stage{position:relative;aspect-ratio:1/1;max-width:480px;justify-self:center;width:100%;cursor:pointer}
+.stage .disc{position:absolute;inset:6%;background:var(--blue);border:3px solid var(--line);border-radius:50%;box-shadow:8px 8px 0 var(--line)}
+.stage svg.mascot{position:absolute;inset:4%;width:92%;height:92%}
+.sticker{position:absolute;background:#fff;border:2.5px solid var(--line);border-radius:14px;padding:8px 14px;font-weight:700;box-shadow:4px 4px 0 var(--line);font-size:15px;white-space:nowrap;animation:bob 3.2s ease-in-out infinite}
+.sticker.s1{top:8%;right:-4%;rotate:6deg}.sticker.s2{bottom:16%;left:-6%;background:var(--pink);color:#fff;animation-delay:-1.2s;rotate:-5deg}.sticker.s3{top:46%;right:-10%;background:var(--yellow);animation-delay:-2s;direction:ltr}
+@keyframes bob{50%{translate:0 -8px}}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.stage{max-width:360px}.sticker.s3{right:0}.sticker.s2{left:0}}
+.marquee{border-block:3px solid var(--line);background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:Lalezar;font-size:26px}
+.marquee .track{display:inline-flex;gap:40px;animation:mq 28s linear infinite}
+.marquee span{display:inline-flex;gap:40px}.marquee i{font-style:normal;color:var(--yellow)}
+@keyframes mq{to{transform:translateX(50%)}}
+section.sec{padding:80px 0}
+.kicker{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:99px;padding:2px 14px;font-weight:700;font-size:14px;margin-bottom:14px}
+.sec h2{font-size:clamp(36px,5vw,58px)}
+.sec .lead{color:var(--ink-2);font-size:18px;max-width:620px;margin:10px 0 34px}
+.demo{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.tab{text-align:start;display:flex;gap:12px;align-items:center;padding:14px 16px;border:2.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;font:inherit;font-weight:700;color:var(--ink);transition:transform .15s var(--ease),background-color .15s}
+.tab small{display:block;font-weight:500;color:var(--ink-3);font-size:13px}
+.tab .e{font-size:26px;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--paper-2);flex:none}
+.tab[aria-selected=true]{background:var(--yellow);box-shadow:4px 4px 0 var(--line);transform:translate(-2px,-2px)}
+@media (max-width:860px){.demo{grid-template-columns:1fr}.tabs{flex-direction:row;overflow-x:auto;padding:0 2px 8px}.tab{flex:none}.tab small{display:none}}
+.win{border:3px solid var(--line);border-radius:20px;background:var(--ds);box-shadow:8px 8px 0 var(--line);overflow:hidden;min-height:430px;display:flex;flex-direction:column}
+.win .bar{background:var(--ds3);display:flex;align-items:center;gap:8px;padding:10px 14px;color:#b5bac1;font-size:14px;direction:ltr}
+.win .bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.win .bar i+i{background:#febc2e}.win .bar i+i+i{background:#28c840;margin-inline-end:10px}
+.win .body{padding:16px 18px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;direction:rtl}
+.win .input{margin:0 16px 16px;background:#383a40;border-radius:10px;padding:12px 14px;color:#87898c;font-size:15px;display:flex;justify-content:space-between}
+.m{display:flex;gap:12px;color:#dbdee1;font-size:15px;line-height:1.45;padding:6px 0;animation:in .35s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.m .av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;color:#fff;overflow:hidden;font-size:18px}
+.m .who{font-weight:600;color:#f2f3f5}.m .tag{background:#5865f2;color:#fff;font-size:10px;padding:1px 5px;border-radius:4px;margin-inline-start:5px;vertical-align:2px}
+.m .t{color:#949ba4;font-size:12px;margin-inline-start:6px}
+.emb{margin-top:6px;background:var(--ds2);border-radius:4px;border-inline-start:4px solid var(--blue);padding:10px 14px;max-width:440px}
+.emb b{color:#f2f3f5;display:block;margin-bottom:4px}.emb p{margin:0;white-space:pre-line;font-size:14px}
+.dbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.dbtns span{background:#4e5058;color:#fff;padding:6px 14px;border-radius:4px;font-size:14px}.dbtns span.g{background:#248046}.dbtns span.r{background:#da373c}
+.sel{margin-top:8px;background:var(--ds3);border-radius:6px;padding:9px 12px;color:#b5bac1;font-size:14px;max-width:440px;display:flex;justify-content:space-between}
+.typing{color:#949ba4;font-size:13px;height:20px;padding-inline-start:70px}
+.typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:#949ba4;margin-inline-end:3px;animation:dot 1s infinite}.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.3;transform:translateY(-3px)}}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.play{grid-template-columns:1fr}}
+.cmds{display:flex;flex-wrap:wrap;gap:10px}
+.cmd{font:inherit;font-weight:700;direction:ltr;background:#fff;border:2.5px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+.cmd:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.cmd.on{background:var(--cyan)}
+.note{background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:22px;box-shadow:5px 5px 0 var(--line)}
+.note b{font-family:Lalezar;font-size:24px;font-weight:400}
+.note code{background:var(--paper-2);padding:1px 6px;border-radius:6px;direction:ltr;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:2.5px solid var(--line);border-radius:20px;padding:22px;box-shadow:5px 5px 0 var(--line);transition:transform .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:rotate(-1deg) translateY(-4px)}}
+.card .ill{height:120px;border-radius:14px;border:2px solid var(--line);margin-bottom:16px;display:grid;place-items:center;overflow:hidden}
+.card h3{font-size:28px}.card p{margin:6px 0 0;color:var(--ink-2)}
+.dash{border:3px solid var(--line);border-radius:22px;background:#0f1320;box-shadow:10px 10px 0 var(--line);overflow:hidden;display:grid;grid-template-columns:200px 1fr;min-height:360px;color:#e8ebf7}
+.dash aside{background:#0b0e17;padding:16px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.dash aside div{padding:8px 10px;border-radius:8px;color:#aab1cc;white-space:nowrap}.dash aside div.on{background:rgba(91,124,250,.18);color:#fff}
+.dash main{padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:start}
+.dash .k{background:#131828;border:1px solid rgba(148,163,255,.12);border-radius:12px;padding:14px}.dash .k small{color:#737b98}.dash .k b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.dash .chart{grid-column:1/-1;background:#131828;border:1px solid rgba(148,163,255,.12);border-radius:12px;padding:14px;display:flex;align-items:flex-end;gap:8px;height:150px}
+.dash .chart i{flex:1;background:#5b7cfa;border-radius:4px 4px 0 0;transform-origin:bottom;transform:scaleY(0);transition:transform .8s var(--ease)}
+.dash.go .chart i{transform:scaleY(1)}
+@media (max-width:760px){.dash{grid-template-columns:1fr}.dash aside{flex-direction:row;overflow-x:auto}.dash main{grid-template-columns:1fr 1fr}}
+details{background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px;box-shadow:4px 4px 0 var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:Lalezar;font-size:26px;line-height:1}details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--ink-2)}
+.final{background:var(--blue);color:#fff;border:3px solid var(--line);border-radius:28px;box-shadow:10px 10px 0 var(--line);padding:50px 30px;text-align:center}
+.final h2{font-size:clamp(38px,6vw,70px)}.final p{opacity:.9;font-size:18px}
+.final .btn{margin-top:14px}
+footer{padding:40px 0;color:var(--ink-3);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">تخطَّ للمحتوى</a>
-<div class="land">
+<div class="wrap">
   <header class="nav">
-    <a class="logo" href="index.html"><img id="logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><span>AQ BOT</span></a>
-    <a class="btn ghost sm" href="dash.html">الداش بورد</a>
+    <a class="brand" href="index.html"><span class="b"><svg viewBox="40 0 320 440" width="40" height="46" aria-hidden="true"><use href="#bot"/></svg></span>AQ BOT</a>
+    <nav aria-label="روابط"><a href="#demo">جرّب</a><a href="#features">المميزات</a><a href="#dash">الداش بورد</a><a href="#faq">أسئلة</a></nav>
+    <a class="btn" href="dash.html">الداش بورد</a>
   </header>
 
   <main id="main">
     <section class="hero">
       <div>
-        <h1>كل اللي يحتاجه سيرفرك<br>في <em>بوت واحد</em></h1>
-        <p class="lead">تذاكر مرتبة، رتب يختارها العضو بنفسه، ترحيب، حماية، مستويات وفعاليات — وداش بورد تعدّل منه الرومات والرسائل وتشوف الشكل قبل لا تنشره.</p>
+        <h1>بوت واحد<br>يسوي <span class="hl">كل شي</span><br>في سيرفرك</h1>
+        <p>تذاكر، رتب يختارها العضو بنفسه، ترحيب، حماية، مستويات وفعاليات — وداش بورد تعدّل منه الرومات والرسائل وتشوف شكلها قبل لا تنشرها.</p>
         <div class="cta">
-          <a class="add-bot" id="invite" href="#" target="_blank" rel="noopener">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-            <span>أضف البوت مجاناً</span><span class="bot" aria-hidden="true">🤖</span>
-          </a>
-          <a class="btn" href="dash.html">الداش بورد</a>
+          <a class="btn blue" id="invite" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>أضف البوت مجاناً</a>
+          <a class="btn" href="#demo">شوفه وهو يشتغل ↓</a>
         </div>
-        <div class="live" aria-live="polite">
-          <div><b class="num" id="s-servers">—</b>سيرفر</div>
-          <div><b class="num" id="s-members">—</b>عضو</div>
-          <div><b class="num ltr" id="s-ping">—</b>سرعة البوت</div>
+        <div class="stats" aria-live="polite">
+          <div><b id="s-servers">—</b>سيرفر</div><div><b id="s-members">—</b>عضو</div><div><b>26</b>أمر</div>
         </div>
       </div>
-      <div class="mock" aria-hidden="true">
-        <div class="mock-top"># 🎫・افتح-تكت</div>
-        <div class="mock-body">
-          <div class="dmsg"><img class="av" id="mock-av" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
-            <div><div><span class="who">AQ BOT</span><span class="tag">BOT</span><span class="time">اليوم</span></div>
-              <div class="demb"><div><div class="t">🎫 الدعم الفني</div><div class="d">تحتاج مساعدة؟ اختار نوع التذكرة 👇
-
-🛠️ دعم فني — مشكلة أو استفسار
-🚨 بلاغ عن عضو
-🤝 شراكة
-🛡️ تقديم إدارة</div></div></div>
-              <div class="dbtns"><span class="dbtn">📂 اختار نوع التذكرة</span></div>
-            </div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="features" aria-label="المميزات">
-      <article class="feat"><div class="e">🎫</div><h3>تذاكر مرتبة</h3><p>قائمة أنواع، روم خاص لكل عضو، استلام وإغلاق ونسخة محفوظة في السجل.</p></article>
-      <article class="feat"><div class="e">🎭</div><h3>رتب بالاختيار</h3><p>لون الاسم والاهتمامات والإشعارات — العضو يختارها بنفسه من قائمة.</p></article>
-      <article class="feat"><div class="e">📊</div><h3>داش بورد</h3><p>إحصائيات، إضافة رومات، رسائل بإطار وأزرار، ومعاينة بشكل الديسكورد قبل النشر.</p></article>
-      <article class="feat"><div class="e">🛡️</div><h3>حماية</h3><p>روابط، سبام، منشن جماعي، دخول جماعي وتخريب — كل وحدة تشغّلها وتطفيها.</p></article>
-      <article class="feat"><div class="e">📈</div><h3>مستويات ودعوات</h3><p>XP من الشات والفويس، رتب تلقائية، وترتيب أكثر الأعضاء دعوة.</p></article>
-      <article class="feat"><div class="e">🎉</div><h3>فعاليات واقتراحات</h3><p>فعاليات بتذكير، سحب فائزين، واقتراحات بتصويت ونقاش.</p></article>
-    </section>
-
-    <section class="cmds" aria-labelledby="cmdsT">
-      <h2 id="cmdsT">🤖 الأوامر</h2>
-      <div class="chips">
-        <span class="chip">/setup-server</span><span class="chip">/dashboard</span><span class="chip">/ticket-panel</span><span class="chip">/close</span>
-        <span class="chip">/rank</span><span class="chip">/top</span><span class="chip">/invites</span><span class="chip">/event</span><span class="chip">/suggest</span>
-        <span class="chip">/poll</span><span class="chip">/say</span><span class="chip">/avatar</span><span class="chip">/user</span><span class="chip">/server</span>
-        <span class="chip">/roll</span><span class="chip">/choose</span><span class="chip">/ask</span><span class="chip">/love</span><span class="chip">/ping</span>
-        <span class="chip">/broadcast</span><span class="chip">/welcome-set</span><span class="chip">/security</span><span class="chip">/lockdown</span><span class="chip">/help</span>
+      <div class="stage" id="stage" title="اضغط عليه 👋">
+        <div class="disc"></div>
+        <svg class="mascot" id="mascot" viewBox="0 0 400 440" role="img" aria-label="شخصية AQ BOT"><use href="#bot"/></svg>
+        <div class="sticker s1">هلا والله 👋</div>
+        <div class="sticker s2">مجاني 100%</div>
+        <div class="sticker s3">⚡ /setup-server</div>
       </div>
     </section>
   </main>
-  <footer class="foot"><span>© AQ BOT</span><span>صُنع بحب للسيرفرات العربية 🤍</span></footer>
 </div>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>🎫 تذاكر <i>✦</i> 🎭 رتب <i>✦</i> 👋 ترحيب <i>✦</i> 🛡️ حماية <i>✦</i> 📈 مستويات <i>✦</i> 🎉 فعاليات <i>✦</i> 💡 اقتراحات <i>✦</i> 📊 داش بورد <i>✦</i></span><span>🎫 تذاكر <i>✦</i> 🎭 رتب <i>✦</i> 👋 ترحيب <i>✦</i> 🛡️ حماية <i>✦</i> 📈 مستويات <i>✦</i> 🎉 فعاليات <i>✦</i> 💡 اقتراحات <i>✦</i> 📊 داش بورد <i>✦</i></span></div></div>
+
+<div class="wrap">
+  <section class="sec" id="demo">
+    <span class="kicker">جرّب بنفسك</span>
+    <h2>شوف وش يسوي البوت</h2>
+    <p class="lead">اختار نظام وتفرّج عليه يشتغل داخل الديسكورد — نفس اللي بيصير في سيرفرك بالضبط.</p>
+    <div class="demo">
+      <div class="tabs" role="tablist" aria-label="الأنظمة">
+        <button class="tab" role="tab" aria-selected="true" data-s="ticket"><span class="e">🎫</span><span>التذاكر<small>دعم مرتب لكل عضو</small></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-s="roles"><span class="e">🎭</span><span>الرتب<small>العضو يختار لونه</small></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-s="welcome"><span class="e">👋</span><span>الترحيب<small>أول انطباع حلو</small></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-s="guard"><span class="e">🛡️</span><span>الحماية<small>سبام وروابط وتخريب</small></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-s="level"><span class="e">📈</span><span>المستويات<small>تفاعل = رتب</small></span></button>
+      </div>
+      <div class="win" aria-live="polite"><div class="bar"><i></i><i></i><i></i><span id="chan"># 🎫・افتح-تكت</span></div><div class="body" id="chat"></div><div class="typing" id="typing"></div><div class="input"><span>اكتب رسالة…</span><span>➕</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="play" style="padding-top:0">
+    <div class="play">
+      <div>
+        <span class="kicker">ملعب الأوامر</span>
+        <h2>اضغط أمر وشوف الرد</h2>
+        <p class="lead">هذي بعض الأوامر العامة — البوت فيه 26 أمر.</p>
+        <div class="cmds">
+          <button class="cmd" data-c="ping">/ping</button><button class="cmd" data-c="roll">/roll</button><button class="cmd" data-c="ask">/ask</button>
+          <button class="cmd" data-c="love">/love</button><button class="cmd" data-c="choose">/choose</button><button class="cmd" data-c="rank">/rank</button><button class="cmd" data-c="poll">/poll</button>
+        </div>
+        <div class="note"><b>⚡ أمر واحد يجهّز كل شي</b><br>اكتب <code>/setup-server</code> والبوت يبني الرتب والأقسام والرومات بصلاحياتها ويحط اللوحات — خلال ثواني.</div>
+      </div>
+      <div class="win" style="min-height:360px"><div class="bar"><i></i><i></i><i></i><span># 🤖・الأوامر</span></div><div class="body" id="pchat"></div><div class="input"><span id="pinput">اضغط أي أمر</span><span>➕</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="features">
+    <span class="kicker">المميزات</span>
+    <h2>كل اللي يحتاجه سيرفر عام</h2>
+    <div class="grid" style="margin-top:30px">
+      <article class="card"><div class="ill" style="background:var(--yellow)"><svg viewBox="0 0 120 80" width="150" aria-hidden="true"><rect x="10" y="12" width="100" height="56" rx="10" fill="#fff" stroke="#16161d" stroke-width="3"/><path d="M10 34h100" stroke="#16161d" stroke-width="3" stroke-dasharray="6 5"/><circle cx="34" cy="52" r="7" fill="#4b6cf7"/><rect x="48" y="47" width="46" height="10" rx="5" fill="#16161d"/></svg></div><h3>تذاكر مرتبة</h3><p>أنواع، روم خاص، استلام وإغلاق، ونسخة محفوظة.</p></article>
+      <article class="card"><div class="ill" style="background:var(--pink)"><svg viewBox="0 0 120 80" width="150" aria-hidden="true"><circle cx="30" cy="40" r="16" fill="#ef4444" stroke="#16161d" stroke-width="3"/><circle cx="60" cy="40" r="16" fill="#22c55e" stroke="#16161d" stroke-width="3"/><circle cx="90" cy="40" r="16" fill="#4b6cf7" stroke="#16161d" stroke-width="3"/><path d="M53 40l5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><h3>رتب بالاختيار</h3><p>8 ألوان للاسم، اهتمامات، وإشعارات.</p></article>
+      <article class="card"><div class="ill" style="background:var(--cyan)"><svg viewBox="0 0 120 80" width="150" aria-hidden="true"><path d="M60 8l36 13v20c0 18-15 28-36 34-21-6-36-16-36-34V21z" fill="#fff" stroke="#16161d" stroke-width="3"/><path d="M45 42l10 10 20-22" stroke="#4b6cf7" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>حماية</h3><p>روابط، سبام، منشن جماعي، Raid وتخريب.</p></article>
+      <article class="card"><div class="ill" style="background:#c9f27a"><svg viewBox="0 0 120 80" width="150" aria-hidden="true"><rect x="18" y="46" width="16" height="22" rx="3" fill="#fff" stroke="#16161d" stroke-width="3"/><rect x="44" y="34" width="16" height="34" rx="3" fill="#fff" stroke="#16161d" stroke-width="3"/><rect x="70" y="20" width="16" height="48" rx="3" fill="#4b6cf7" stroke="#16161d" stroke-width="3"/><path d="M98 10l4 8 9 1-6 6 2 9-9-5-8 5 2-9-6-6 9-1z" fill="#ffd23f" stroke="#16161d" stroke-width="2.5"/></svg></div><h3>مستويات ودعوات</h3><p>XP من الشات والفويس، ورتب تلقائية.</p></article>
+      <article class="card"><div class="ill" style="background:#ffb36b"><svg viewBox="0 0 120 80" width="150" aria-hidden="true"><path d="M30 66l14-46 46 30z" fill="#ffd23f" stroke="#16161d" stroke-width="3" stroke-linejoin="round"/><circle cx="86" cy="18" r="5" fill="#ff6fae"/><circle cx="100" cy="36" r="4" fill="#4b6cf7"/><circle cx="70" cy="12" r="3" fill="#16161d"/></svg></div><h3>فعاليات</h3><p>تذكير قبل البداية وسحب فائزين.</p></article>
+      <article class="card"><div class="ill" style="background:#d9c8ff"><svg viewBox="0 0 120 80" width="150" aria-hidden="true"><rect x="16" y="12" width="88" height="44" rx="12" fill="#fff" stroke="#16161d" stroke-width="3"/><path d="M36 56l-6 14 18-14" fill="#fff" stroke="#16161d" stroke-width="3" stroke-linejoin="round"/><path d="M38 34l6 6 10-12" stroke="#22c55e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M70 26l14 14M84 26L70 40" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/></svg></div><h3>اقتراحات</h3><p>اكتب فكرتك ويصير لها تصويت ونقاش.</p></article>
+    </div>
+  </section>
+
+  <section class="sec" id="dash">
+    <span class="kicker">الداش بورد</span>
+    <h2>تحكم من المتصفح</h2>
+    <p class="lead">سجّل بحساب الديسكورد، اختار سيرفرك، وعدّل الرومات والرتب والرسائل — مع معاينة بشكل الديسكورد قبل النشر.</p>
+    <div class="dash" id="dashMock" aria-hidden="true">
+      <aside><div class="on">📊 نظرة عامة</div><div>#️⃣ الرومات</div><div>✉️ الرسائل</div><div>🎭 الرتب</div><div>⚙️ الإعدادات</div></aside>
+      <main><div class="k"><small>الأعضاء</small><b class="cnt" data-to="1234">0</b></div><div class="k"><small>رسائل اليوم</small><b class="cnt" data-to="492">0</b></div><div class="k"><small>تذاكر</small><b class="cnt" data-to="7">0</b></div>
+        <div class="chart" id="bars"></div></main>
+    </div>
+    <p style="margin-top:28px"><a class="btn blue" href="dash.html">افتح الداش بورد ←</a></p>
+  </section>
+
+  <section class="sec" id="faq">
+    <span class="kicker">أسئلة</span>
+    <h2>عندك سؤال؟</h2>
+    <div style="margin-top:26px;max-width:820px">
+      <details><summary>البوت مجاني؟</summary><p>إيه، كل المميزات مجانية.</p></details>
+      <details><summary>كيف أبدأ؟</summary><p>ضيف البوت، اسحب رتبته لأعلى قائمة الرتب، واكتب /setup-server.</p></details>
+      <details><summary>أقدر أغير تصميم الرومات؟</summary><p>أكيد — من الداش بورد تضيف وتعدّل وتحذف الرومات وتشوف مكانها قبل.</p></details>
+      <details><summary>البوت يشوف رسايلي الخاصة؟</summary><p>لا. الدخول للداش بورد يشوف اسمك وقائمة سيرفراتك بس.</p></details>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px">
+    <div class="final">
+      <h2>جاهز تطوّر سيرفرك؟</h2>
+      <p>دقيقة وحدة وكل شي جاهز.</p>
+      <a class="btn" id="invite2" href="#" target="_blank" rel="noopener">🤖 أضف AQ BOT الحين</a>
+    </div>
+  </section>
+  <footer><span>© AQ BOT</span><span>صُنع للسيرفرات العربية 🤍</span></footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8aa2ff"/><stop offset="1" stop-color="#4a63e0"/></linearGradient>
+<linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4daf7"/></linearGradient>
+<radialGradient id="ge"><stop offset="0" stop-color="#e6fbff"/><stop offset=".5" stop-color="#7df3ff"/><stop offset="1" stop-color="#2bb8ff"/></radialGradient>
+<g id="bot">
+<path d="M110 300q0-60 90-60t90 60v70q0 50-90 50t-90-50z" fill="url(#gb)" stroke="#16161d" stroke-width="6"/>
+<path d="M150 300h100v40q0 20-50 20t-50-20z" fill="#2c3ea8" opacity=".55"/>
+<text x="200" y="338" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="#fff">AQ</text>
+<path d="M290 290q45-20 55-75" stroke="#16161d" stroke-width="38" stroke-linecap="round" fill="none"/><path d="M290 290q45-20 55-75" stroke="url(#gb)" stroke-width="28" stroke-linecap="round" fill="none"/><circle cx="347" cy="205" r="25" fill="#fff" stroke="#16161d" stroke-width="6"/>
+<path d="M112 300q-35 25-30 70" stroke="#16161d" stroke-width="38" stroke-linecap="round" fill="none"/><path d="M112 300q-35 25-30 70" stroke="url(#gb)" stroke-width="28" stroke-linecap="round" fill="none"/>
+<circle cx="83" cy="375" r="22" fill="#fff" stroke="#16161d" stroke-width="6"/>
+<path d="M200 70v-35" stroke="#16161d" stroke-width="8" stroke-linecap="round"/><circle cx="200" cy="30" r="14" fill="#ffd23f" stroke="#16161d" stroke-width="5"/>
+<rect x="68" y="135" width="26" height="60" rx="12" fill="#4b6cf7" stroke="#16161d" stroke-width="5"/><rect x="306" y="135" width="26" height="60" rx="12" fill="#4b6cf7" stroke="#16161d" stroke-width="5"/>
+<rect x="85" y="68" width="230" height="185" rx="80" fill="url(#gh)" stroke="#16161d" stroke-width="6"/>
+<rect x="112" y="108" width="176" height="112" rx="54" fill="#141a3d"/>
+<g class="eyes"><ellipse cx="163" cy="160" rx="20" ry="25" fill="url(#ge)"/><ellipse cx="237" cy="160" rx="20" ry="25" fill="url(#ge)"/><circle cx="170" cy="150" r="6" fill="#fff"/><circle cx="244" cy="150" r="6" fill="#fff"/></g>
+<path d="M178 196q22 16 44 0" stroke="#7df3ff" stroke-width="7" fill="none" stroke-linecap="round"/>
+<ellipse cx="135" cy="198" rx="12" ry="7" fill="#ff6fae" opacity=".7"/><ellipse cx="265" cy="198" rx="12" ry="7" fill="#ff6fae" opacity=".7"/>
+<path d="M120 100q30-20 70-22" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/>
+</g></defs></svg>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="landing.js"></script>
+<script>
+(function(){
+var C=window.AQ||{},fmt=function(n){return Number(n||0).toLocaleString('en-US')},$=function(s){return document.querySelector(s)};
+var inv='https://discord.com/oauth2/authorize?client_id='+C.clientId+'&scope=bot%20applications.commands&permissions=8';
+$('#invite').href=inv;$('#invite2').href=inv;
+try{firebase.initializeApp(C.firebase);firebase.firestore().collection('meta').doc('public').get().then(function(s){var d=s.data();if(!d)return;$('#s-servers').textContent=fmt(d.servers);$('#s-members').textContent=fmt(d.members)}).catch(function(){})}catch(e){}
+
+/* العيون تتبع الماوس */
+var eyes=document.querySelectorAll('.eyes');
+addEventListener('pointermove',function(e){var r=$('#stage').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.36,dx=Math.max(-1,Math.min(1,(e.clientX-cx)/300)),dy=Math.max(-1,Math.min(1,(e.clientY-cy)/300));eyes.forEach(function(g){g.setAttribute('transform','translate('+(dx*12)+','+(dy*8)+')')})});
+$('#stage').addEventListener('click',function(){$('#mascot').animate([{transform:'rotate(0)'},{transform:'rotate(-7deg)'},{transform:'rotate(6deg)'},{transform:'rotate(0)'}],{duration:550,easing:'ease-out'})});
+
+/* محادثة ديسكورد */
+var esc=function(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+var BOT={n:'AQ BOT',bot:1,c:'#4b6cf7',a:'🤖'},U1={n:'سعود',c:'#f97316',a:'س'},U2={n:'ريم',c:'#ec4899',a:'ر'},MOD={n:'فهد • الإدارة',c:'#ef4444',a:'ف'};
+function msg(u,html){var d=document.createElement('div');d.className='m';d.innerHTML='<div class="av" style="background:'+u.c+'">'+u.a+'</div><div><div><span class="who">'+esc(u.n)+'</span>'+(u.bot?'<span class="tag">BOT</span>':'')+'<span class="t">اليوم</span></div>'+html+'</div>';return d}
+function emb(t,p,col){return '<div class="emb"'+(col?' style="border-color:'+col+'"':'')+'><b>'+t+'</b><p>'+p+'</p></div>'}
+var S={
+ ticket:{ch:'# 🎫・افتح-تكت',steps:[[BOT,emb('🎫 الدعم الفني','تحتاج مساعدة؟ اختار نوع التذكرة 👇')+'<div class="sel">📂 اختار نوع التذكرة<span>⌄</span></div>'],[U1,'<div>اخترت: 🛠️ دعم فني</div>'],[BOT,emb('✅ انفتحت تذكرتك','روح لـ #ticket-0042 والإدارة بترد عليك قريب','#22c55e')],[MOD,'<div>هلا سعود، وش مشكلتك؟ 👋</div>'],[BOT,'<div class="dbtns"><span class="g">🙋 مستلمة</span><span class="r">🔒 إغلاق</span></div>']]},
+ roles:{ch:'# 🎭・اختار-رتبتك',steps:[[BOT,emb('🎭 اختار رتبتك','خصّص شكلك في السيرفر بنفسك 👇')+'<div class="sel">🎨 اختار لون اسمك<span>⌄</span></div><div class="sel">⭐ اهتماماتك<span>⌄</span></div>'],[U2,'<div>اخترت 🟣 بنفسجي + 🎨 مصمم</div>'],[BOT,'<div>✅ تم! لون اسمك صار <b style="color:#a855f7">بنفسجي</b></div>'],[{n:'ريم',c:'#ec4899',a:'ر'},'<div style="color:#c084fc;font-weight:700">واو صار حلو 😍</div>']]},
+ welcome:{ch:'# 👋・الترحيب',steps:[[BOT,'<div><b style="color:#c9cdfb">@خالد</b></div>'+emb('👋 أهلاً وسهلاً في سيرفرنا!','نورت السيرفر يا @خالد 💚\nأنت العضو رقم 1,235\n\n📜 اقرأ القوانين • 🎫 تحتاج مساعدة؟ افتح تكت')],[U1,'<div>هلا والله خالد 👋</div>'],[U2,'<div>نوّرت 🌹</div>']]},
+ guard:{ch:'# 💬・الشات-العام',steps:[[{n:'spammer123',c:'#6b7280',a:'?'},'<div>discord.gg/xxxx تعالو سيرفري 🔥🔥</div>'],[BOT,emb('🛡️ الحماية','🚫 @spammer123 ممنوع روابط سيرفرات\nانحذفت الرسالة وأخذ تايم 10 دقايق','#ef4444')],[U1,'<div>البوت سريع 😂</div>']]},
+ level:{ch:'# 💬・الشات-العام',steps:[[U2,'<div>صباح الخير يا جماعة ☀️</div>'],[BOT,emb('🎉 ترقية!','مبروك @ريم وصلتي مستوى 10 🌟\nأخذتي رتبة 🌟 مستوى 10','#ffd23f')],[U1,'<div>مبروووك 🎉</div>']]}
+};
+var timer=[],chat=$('#chat'),typing=$('#typing');
+function play(key){timer.forEach(clearTimeout);timer=[];chat.innerHTML='';typing.innerHTML='';var s=S[key];$('#chan').textContent=s.ch;var t=200;s.steps.forEach(function(st){timer.push(setTimeout(function(){typing.innerHTML='<span></span><span></span><span></span> '+esc(st[0].n)+' يكتب…'},t));t+=700;timer.push(setTimeout(function(){typing.innerHTML='';chat.appendChild(msg(st[0],st[1]))},t));t+=650})}
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',String(x===b))});play(b.dataset.s)})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play('ticket');io.disconnect()}})},{threshold:.3});io.observe($('#demo'));
+
+/* ملعب الأوامر */
+var pick=function(a){return a[Math.floor(Math.random()*a.length)]},pchat=$('#pchat');
+var R={ping:function(){return emb('🏓 بونق!','سرعة البوت: '+(30+Math.floor(Math.random()*40))+'ms')},roll:function(){return '<div>🎲 طلع لك: <b>'+(1+Math.floor(Math.random()*6))+'</b> (من 6)</div>'},ask:function(){return '<div>❓ بفوز اليوم؟<br>🎱 '+pick(['أكيد ✅','لا ❌','يمكن 🤔','إن شاء الله 🤍','أكيد 100% 🔥'])+'</div>'},love:function(){var p=Math.floor(Math.random()*101);return '<div>💘 التوافق بينك وبين @ريم: <b>'+p+'%</b> '+(p>80?'😍':p>50?'😊':p>25?'😅':'💔')+'</div>'},choose:function(){return '<div>🤔 أختار: <b>'+pick(['بيتزا','شاورما','برجر'])+'</b></div>'},rank:function(){return emb('📈 مستوى سعود','المستوى: 12 • XP: 340 / 1,420\n▰▰▰▱▱▱▱▱▱▱','#4b6cf7')},poll:function(){return emb('📊 نسوي فعالية الجمعة؟','✅ نعم • ❌ لا')+'<div class="dbtns"><span>✅ 12</span><span>❌ 3</span></div>'}};
+document.querySelectorAll('.cmd').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.c;document.querySelectorAll('.cmd').forEach(function(x){x.classList.toggle('on',x===b)});$('#pinput').textContent='/'+c;pchat.appendChild(msg({n:'أنت',c:'#16a34a',a:'أ'},'<div style="direction:ltr;text-align:right;color:#c9cdfb">/'+c+'</div>'));setTimeout(function(){pchat.appendChild(msg(BOT,R[c]()));while(pchat.children.length>6)pchat.removeChild(pchat.firstChild)},450)})});
+
+/* الداش بورد: عداد + أعمدة */
+var bars=$('#bars');for(var i=0;i<14;i++){var e=document.createElement('i');e.style.height=(25+Math.random()*70)+'%';e.style.transitionDelay=(i*40)+'ms';bars.appendChild(e)}
+var io2=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;$('#dashMock').classList.add('go');document.querySelectorAll('.cnt').forEach(function(el){var to=+el.dataset.to,st=performance.now();(function step(n){var k=Math.min(1,(n-st)/900);el.textContent=fmt(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step)})(st)});io2.disconnect()})},{threshold:.4});io2.observe($('#dashMock'));
+})();
+</script>
 </body>
 </html>
