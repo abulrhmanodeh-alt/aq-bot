@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الداش بورد — AQ BOT</title>
+<meta name="description" content="لوحة تحكم سيرفرك في AQ BOT.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0e17">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cdn.discordapp.com https://media.discordapp.net https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com; frame-src https://*.firebaseapp.com; base-uri 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🤖%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- بدون دخول -->
+<section class="login-gate" id="gate" hidden>
+  <div class="gate">
+    <div class="big" aria-hidden="true">🤖</div>
+    <h1>داش بورد AQ BOT</h1>
+    <p id="gateMsg">سجّل دخول بحساب الديسكورد، واختار السيرفر اللي تبي تديره.</p>
+    <p><a class="btn primary" id="loginBtn" href="#">تسجيل الدخول بديسكورد</a></p>
+    <p class="small muted">نشوف بس اسمك وقائمة سيرفراتك — ما نقدر نرسل باسمك ولا نشوف رسائلك.</p>
+    <a class="btn ghost sm" href="index.html">↩ صفحة البوت</a>
+  </div>
+</section>
+
+<!-- اختيار السيرفر -->
+<section class="picker" id="picker" hidden>
+  <header class="pk-top"><a class="logo" href="index.html"><span aria-hidden="true">🤖</span><span>AQ BOT</span></a>
+    <div class="pk-me"><img id="pkAv" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><span id="pkUser"></span><a class="btn sm" id="addBtnTop" href="#" target="_blank" rel="noopener">+ أضف البوت</a></div></header>
+  <h1>اختار سيرفر</h1>
+  <p class="muted">يطلع لك السيرفرات اللي عندك فيها صلاحية «إدارة السيرفر».</p>
+  <div class="guilds" id="guilds"><div class="gcard skel"></div><div class="gcard skel"></div><div class="gcard skel"></div></div>
+</section>
+
+<div class="app" id="app" hidden>
+  <aside class="side" id="side" aria-label="الأقسام">
+    <div class="gbox"><img id="gIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><div><b id="gName">…</b><button class="linkish" id="switch" type="button">⇄ تغيير السيرفر</button></div></div>
+    <button class="nav-btn" data-page="overview" aria-current="page"><span aria-hidden="true">📊</span> نظرة عامة</button>
+    <button class="nav-btn" data-page="channels"><span aria-hidden="true">#️⃣</span> الرومات</button>
+    <button class="nav-btn" data-page="messages"><span aria-hidden="true">✉️</span> الرسائل</button>
+    <button class="nav-btn" data-page="roles"><span aria-hidden="true">🎭</span> الرتب</button>
+    <button class="nav-btn" data-page="settings"><span aria-hidden="true">⚙️</span> الإعدادات</button>
+    <div class="me"><img id="meAv" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><span id="meName">…</span><button class="btn ghost sm" id="logout">خروج</button></div>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+    <!-- نظرة عامة -->
+    <section data-page="overview">
+      <div class="top"><div><button class="btn sm menu-btn" data-menu aria-label="القائمة">☰</button><h1>نظرة عامة</h1><p id="ovSub">—</p></div><button class="btn sm" id="refresh">🔄 تحديث</button></div>
+      <div class="cards" id="cards"><div class="card skel"></div><div class="card skel"></div><div class="card skel"></div><div class="card skel"></div></div>
+      <div class="grid2">
+        <div class="panel chart"><h2>💬 الرسائل آخر 14 يوم</h2><div id="chMsgs"></div></div>
+        <div class="panel chart"><h2>👥 الدخول والخروج</h2><div id="chJoin"></div></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h2>🔥 أكثر الرومات تفاعلاً</h2><ul class="list" id="topCh"></ul></div>
+        <div class="panel"><h2>🏆 أكثر الأعضاء تفاعلاً</h2><ul class="list" id="topUs"></ul></div>
+      </div>
+      <div class="panel"><h2>🆕 آخر من دخل</h2><ul class="list" id="newest"></ul></div>
+    </section>
+
+    <!-- الرومات -->
+    <section data-page="channels" hidden>
+      <div class="top"><div><button class="btn sm menu-btn" data-menu aria-label="القائمة">☰</button><h1>الرومات</h1><p>أضف روم جديد وشوف مكانه في السيرفر قبل لا تسويه، أو اختار روم تعدّله.</p></div></div>
+      <div class="grid-ed">
+        <div class="panel">
+          <h2><span id="chFormT">➕ روم جديد</span><button class="btn ghost sm" id="chNew" hidden>+ جديد</button></h2>
+          <form id="chForm" novalidate>
+            <div class="row">
+              <div><label for="cName">الاسم</label><input id="cName" type="text" maxlength="90" required placeholder="💬・الشات"></div>
+              <div><label for="cType">النوع</label><select id="cType"><option value="text">💬 كتابي</option><option value="voice">🔊 صوتي</option><option value="announcement">📣 إعلانات</option><option value="category">📁 قسم</option></select></div>
+            </div>
+            <div class="row">
+              <div><label for="cParent">داخل قسم</label><select id="cParent"></select></div>
+              <div><label for="cAccess">مين يشوفه ويكتب</label><select id="cAccess"><option value="rw">👥 الكل يشوف ويكتب</option><option value="read">👀 الكل يشوف — الكتابة للإدارة</option><option value="staff">🔒 الإدارة بس</option></select></div>
+            </div>
+            <div id="textOnly">
+              <label for="cTopic">وصف الروم</label><input id="cTopic" type="text" maxlength="1024" placeholder="اختياري">
+              <label for="cSlow">الوضع البطيء (ثواني)</label><input id="cSlow" type="number" min="0" max="21600" value="0">
+              <label class="check" id="firstWrap"><input type="checkbox" id="cFirst"> أرسل أول رسالة في الروم (من قسم الرسائل)</label>
+            </div>
+            <div class="btn-row"><button class="btn primary" id="chSave">سوّ الروم</button><button type="button" class="btn danger" id="chDel" hidden>حذف الروم</button></div>
+          </form>
+        </div>
+        <div>
+          <div class="panel"><h2>👀 المعاينة <span class="small muted">كذا بيطلع في الديسكورد</span></h2><div class="dside" id="chPreview"></div></div>
+        </div>
+      </div>
+      <div class="panel"><h2>📂 كل الرومات <span class="small muted">اضغط روم تعدّله</span></h2><div class="tree" id="tree"></div></div>
+    </section>
+
+    <!-- الرسائل -->
+    <section data-page="messages" hidden>
+      <div class="top"><div><button class="btn sm menu-btn" data-menu aria-label="القائمة">☰</button><h1>الرسائل</h1><p>اكتب رسالة بإطار وأزرار وشوف شكلها مباشرة، أو شوف محتوى أي روم.</p></div></div>
+      <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-tab="compose">✍️ رسالة جديدة</button><button class="tab" role="tab" aria-selected="false" data-tab="browse">📜 محتوى الروم</button></div>
+      <div class="grid-ed" data-tabp="compose">
+        <form class="panel" id="msgForm" novalidate>
+          <h2 id="msgT">✍️ رسالة جديدة</h2>
+          <label for="mCh">الروم</label><select id="mCh"></select>
+          <label for="mContent">النص العادي</label><textarea id="mContent" maxlength="2000" placeholder="اختياري — يطلع فوق الإطار"></textarea>
+          <label class="check"><input type="checkbox" id="mEmbed" checked> رسالة بإطار (Embed)</label>
+          <div id="embedBox">
+            <div class="row"><div><label for="eTitle">العنوان</label><input id="eTitle" type="text" maxlength="256"></div><div><label for="eColor">اللون</label><input id="eColor" type="color" value="#5b7cfa"></div></div>
+            <label for="eDesc">الوصف</label><textarea id="eDesc" maxlength="4000" rows="6"></textarea>
+            <p class="hint">**عريض** • *مائل* • `كود` • > اقتباس</p>
+            <div class="row"><div><label for="eImg">صورة كبيرة (رابط https)</label><input id="eImg" type="url" dir="ltr"></div><div><label for="eThumb">صورة صغيرة</label><input id="eThumb" type="url" dir="ltr"></div></div>
+            <label for="eFoot">التذييل</label><input id="eFoot" type="text" maxlength="2048">
+            <label class="check"><input type="checkbox" id="eTime"> أضف الوقت</label>
+          </div>
+          <label>أزرار روابط <span class="muted small">(حتى 5)</span></label>
+          <div id="btns"></div><button type="button" class="btn ghost sm" id="addBtn">+ زر</button>
+          <label class="check"><input type="checkbox" id="mEveryone"> اسمح بمنشن @everyone</label>
+          <div class="btn-row"><button class="btn primary" id="mSend">أرسل الرسالة</button><button type="button" class="btn ghost" id="mClear">مسح</button></div>
+        </form>
+        <div class="preview-box" aria-live="polite"><div class="ttl"><span id="pvCh"># —</span><span>معاينة مباشرة</span></div><div id="msgPreview"></div></div>
+      </div>
+      <div data-tabp="browse" hidden>
+        <div class="panel"><label for="bCh">الروم</label><select id="bCh"></select></div>
+        <div class="preview-box msgs" id="browse"></div>
+      </div>
+    </section>
+
+    <!-- الرتب -->
+    <section data-page="roles" hidden>
+      <div class="top"><div><button class="btn sm menu-btn" data-menu aria-label="القائمة">☰</button><h1>الرتب</h1><p>الرتب اللي فوق رتبة البوت ما يقدر يعدّلها.</p></div></div>
+      <div class="grid-ed">
+        <form class="panel" id="roleForm" novalidate>
+          <h2>➕ رتبة جديدة</h2>
+          <div class="row"><div><label for="rName">الاسم</label><input id="rName" type="text" maxlength="100" required></div><div><label for="rColor">اللون</label><input id="rColor" type="color" value="#5b7cfa"></div></div>
+          <label class="check"><input type="checkbox" id="rHoist"> تظهر لحالها في قائمة الأعضاء</label>
+          <label class="check"><input type="checkbox" id="rMent"> الكل يقدر يمنشنها</label>
+          <div class="dside" aria-hidden="true"><div class="dmsg"><img class="av" id="rAv" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><div><span class="who" id="rPrev">اسم العضو</span><div class="txt">كذا بيطلع اسمك بالشات 👋</div></div></div></div>
+          <div class="btn-row"><button class="btn primary">سوّ الرتبة</button></div>
+        </form>
+        <div class="panel"><h2>🎭 الرتب <span class="pill" id="rCount">0</span></h2><ul class="list roles" id="roleList"></ul></div>
+      </div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section data-page="settings" hidden>
+      <div class="top"><div><button class="btn sm menu-btn" data-menu aria-label="القائمة">☰</button><h1>الإعدادات</h1><p>الترحيب والحماية.</p></div></div>
+      <div class="grid-ed">
+        <form class="panel" id="setForm" novalidate>
+          <h2>👋 الترحيب</h2>
+          <label for="wMsg">رسالة الترحيب</label><textarea id="wMsg" maxlength="1500"></textarea>
+          <p class="hint">{user} منشن العضو • {name} اسمه • {server} السيرفر • {count} رقمه</p>
+          <label class="check"><input type="checkbox" id="wDm"> أرسل له ترحيب بالخاص</label>
+          <h2>🛡️ الحماية</h2>
+          <label class="check"><input type="checkbox" data-sec="antiLink"> منع روابط السيرفرات</label>
+          <label class="check"><input type="checkbox" data-sec="antiSpam"> منع السبام</label>
+          <label class="check"><input type="checkbox" data-sec="antiMention"> منع المنشن الجماعي</label>
+          <label class="check"><input type="checkbox" data-sec="antiRaid"> منع الدخول الجماعي (Raid)</label>
+          <label class="check"><input type="checkbox" data-sec="antiNuke"> منع التخريب (Anti-Nuke)</label>
+          <div class="btn-row"><button class="btn primary">احفظ</button></div>
+        </form>
+        <div class="preview-box"><div class="ttl"><span># 👋・الترحيب</span><span>معاينة</span></div><div id="wPrev"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="confirm" aria-labelledby="cfT"><form method="dialog"><h2 id="cfT">متأكد؟</h2><p id="cfB"></p><div class="btn-row"><button class="btn danger" value="yes">نعم، احذف</button><button class="btn ghost" value="no" autofocus>إلغاء</button></div></form></dialog>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="dash.js"></script>
+</body>
+</html>
