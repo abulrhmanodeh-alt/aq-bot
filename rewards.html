@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎁%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="rewards.css?v=1">
+<link rel="stylesheet" href="rewards.css?v=2">
 </head>
 <body>
 <a class="skip" href="#machine">روح للمكينة</a>
@@ -30,7 +30,7 @@
   </header>
 
   <main>
-    <div class="head"><h1>مكينة <mark>الجوائز</mark></h1><p>اجمع ستارد في الديسكورد، اكتب رقم الجائزة، واسحبها.</p></div>
+    <div class="head"><h1>مكينة <mark>الجوائز</mark></h1><p>اجمع ستارد في الديسكورد، اضغط على الجائزة، وادفع.</p></div>
     <p class="note" id="note" role="status" hidden></p>
 
     <section class="machine" id="machine" aria-label="مكينة الجوائز" tabindex="-1">
@@ -40,14 +40,13 @@
       </div>
       <div class="panel">
         <div class="lcd" id="lcd" aria-live="polite">
-          <div class="lcd-top"><span id="lcdCode">--</span><span id="lcdBal">سجّل دخول</span></div>
+          <div class="lcd-top"><span>⭐ المحفظة</span><span id="lcdBal">سجّل دخول</span></div>
           <strong id="lcdName">اختار جائزة</strong>
-          <p id="lcdDesc">اضغط على الجائزة أو اكتب رقمها.</p>
+          <p id="lcdDesc">اضغط على الجائزة وادفع بالستارد.</p>
           <div class="lcd-price"><b id="lcdPrice"></b><small id="lcdLeft"></small></div>
           <div class="goal" id="goal" hidden><i id="goalBar"></i></div>
           <small id="goalTxt"></small>
         </div>
-        <div class="keys" id="keys" dir="ltr" role="group" aria-label="لوحة الأرقام"></div>
         <button class="pull" id="pull" type="button" disabled><span id="pullTxt">اسحب</span></button>
       </div>
       <div class="tray" id="tray"><div class="flap" id="flap"><span>ادفع واستلم</span></div><div class="ticker" id="ticker" aria-label="آخر الجوائز"></div></div>
@@ -79,7 +78,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js?v=6"></script>
-<script src="rewards-core.js?v=1"></script>
-<script src="rewards.js?v=1"></script>
+<script src="rewards-core.js?v=2"></script>
+<script src="rewards.js?v=2"></script>
 </body>
 </html>
