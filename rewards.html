@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مكينة الجوائز — AQ BOT</title>
+<meta name="description" content="اجمع ستارد في الديسكورد واسحب جائزتك من مكينة AQ.">
+<meta name="theme-color" content="#f4efe6">
+<meta property="og:title" content="مكينة جوائز AQ 🎁">
+<meta property="og:description" content="اجمع ستارد في الديسكورد واسحب جائزتك.">
+<meta property="og:locale" content="ar_SA">
+<link rel="canonical" href="https://abulrhmanodeh-alt.github.io/aq-bot/rewards.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://*.firebaseapp.com; base-uri 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎁%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="rewards.css?v=1">
+</head>
+<body>
+<a class="skip" href="#machine">روح للمكينة</a>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="index.html">AQ BOT</a>
+    <nav class="tabsnav" aria-label="صفحات الموقع"><a href="index.html">الرئيسية</a><a href="rewards.html" aria-current="page">🎰 المكينة</a><a href="dash.html">الداش بورد</a></nav>
+    <div class="acts">
+      <button class="btn icon" id="snd" type="button" aria-pressed="true" aria-label="الصوت">🔊</button>
+            <button class="btn primary" id="login" type="button">دخول بالديسكورد</button>
+      <div class="me" id="me" hidden><img id="meAv" alt="" width="34" height="34"><span id="meName"></span><button class="lnk" id="logout" type="button">خروج</button></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="head"><h1>مكينة <mark>الجوائز</mark></h1><p>اجمع ستارد في الديسكورد، اكتب رقم الجائزة، واسحبها.</p></div>
+    <p class="note" id="note" role="status" hidden></p>
+
+    <section class="machine" id="machine" aria-label="مكينة الجوائز" tabindex="-1">
+      <div class="glass">
+        <div class="shelves" id="shelves"><div class="slot sk"></div><div class="slot sk"></div><div class="slot sk"></div><div class="slot sk"></div><div class="slot sk"></div><div class="slot sk"></div></div>
+        <div class="empty" id="empty" hidden><b>المكينة تتعبّى الحين</b><span>أول الجوائز بالطريق — اجمع ستارد من الحين.</span></div>
+      </div>
+      <div class="panel">
+        <div class="lcd" id="lcd" aria-live="polite">
+          <div class="lcd-top"><span id="lcdCode">--</span><span id="lcdBal">سجّل دخول</span></div>
+          <strong id="lcdName">اختار جائزة</strong>
+          <p id="lcdDesc">اضغط على الجائزة أو اكتب رقمها.</p>
+          <div class="lcd-price"><b id="lcdPrice"></b><small id="lcdLeft"></small></div>
+          <div class="goal" id="goal" hidden><i id="goalBar"></i></div>
+          <small id="goalTxt"></small>
+        </div>
+        <div class="keys" id="keys" dir="ltr" role="group" aria-label="لوحة الأرقام"></div>
+        <button class="pull" id="pull" type="button" disabled><span id="pullTxt">اسحب</span></button>
+      </div>
+      <div class="tray" id="tray"><div class="flap" id="flap"><span>ادفع واستلم</span></div><div class="ticker" id="ticker" aria-label="آخر الجوائز"></div></div>
+    </section>
+
+    <div class="cols">
+      <section class="card" id="mine"><h2>جوائزي</h2><ul class="orders" id="orders"></ul></section>
+      <section class="card lime"><h2>كيف تجمع ستارد؟</h2>
+        <ul class="how"><li><b>يومي</b><span>اكتب <code>يومي</code> كل يوم، والسلسلة تزيد المبلغ</span></li><li><b>سولف</b><span>الشات والفويس يعطونك ستارد لحالهم</span></li><li><b>ادعُ ربعك</b><span>كل دعوة لفة في عجلة AQ Studio</span></li></ul>
+        <a class="btn" href="https://discord.gg/qg3vxhQ5sJ" target="_blank" rel="noopener">ادخل AQ Studio</a></section>
+    </div>
+  </main>
+  <footer><span>ستارد عملة افتراضية داخل البوت.</span><span><a href="terms.html">الشروط</a> · <a href="privacy.html">الخصوصية</a></span></footer>
+</div>
+
+<dialog id="buy" aria-labelledby="buyT"><form id="buyF">
+  <div class="tile big" id="buyTile"></div>
+  <h2 id="buyT"></h2>
+  <dl class="sum"><div><dt>السعر</dt><dd id="buyP"></dd></div><div><dt>رصيدك بعدها</dt><dd id="buyA"></dd></div></dl>
+  <div id="pinBox" hidden><label for="pin">كلمة سر محفظتك</label><input id="pin" type="password" autocomplete="off" maxlength="32"><p class="hint">فوق 10,000 ستارد تحتاج كلمة السر. ما تكتبها إلا في هذا الموقع أو نافذة البوت.</p></div>
+  <p class="err" id="buyE" role="alert"></p>
+  <div class="row"><button class="btn primary lg" id="buyGo">أكّد السحب</button><button class="btn" type="button" data-close>إلغاء</button></div>
+</form></dialog>
+
+<dialog id="won" aria-labelledby="wonT"><div class="won"><div class="tile big" id="wonTile"></div><h2 id="wonT">صارت لك!</h2><p id="wonP"></p><div class="row"><a class="btn primary lg" id="wonA" target="_blank" rel="noopener">استلمها في الديسكورد</a><button class="btn" type="button" data-close>تمام</button></div></div></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js?v=6"></script>
+<script src="rewards-core.js?v=1"></script>
+<script src="rewards.js?v=1"></script>
+</body>
+</html>
