@@ -29,8 +29,9 @@ a{color:inherit;text-decoration:none}
 .brand .b{width:46px;height:46px;border:2.5px solid var(--line);border-radius:12px;background:var(--yellow);display:grid;place-items:center;box-shadow:3px 3px 0 var(--line);overflow:hidden}
 .nav nav{display:flex;gap:22px;font-weight:600;color:var(--ink-2)}
 .nav nav .mk{background:#ffd23f;color:var(--ink);border:2.5px solid var(--line);border-radius:11px;padding:3px 13px;margin-block:-5px}
-@media (max-width:760px){.nav nav a:not(.mk){display:none}.nav{gap:8px}.nav .brand,.nav .mk,.nav>.btn{white-space:nowrap}.nav>.btn{padding-inline:12px}.nav .brand{font-size:21px}}
-@media (max-width:400px){.nav .brand .b{display:none}}
+@media (max-width:760px){.nav nav{gap:8px;align-items:center}.nav nav a:not(.mk):not(.sp){display:none}.nav nav .sp{border:2.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:3px 10px;margin-block:-5px;white-space:nowrap}.nav{gap:8px}.nav .brand,.nav .mk,.nav>.btn{white-space:nowrap}.nav>.btn{padding-inline:12px}.nav .brand{font-size:21px}}
+@media (max-width:400px){.nav .brand .b{display:none}.nav nav{gap:5px}.nav nav .mk{padding-inline:8px}.nav>.btn{padding-inline:8px;font-size:15px}}
+@media (max-width:560px){.nav nav .sp{padding-inline:8px}.nav nav .sp span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:30px 0 60px}
 .hero h1{font-size:clamp(46px,7.5vw,92px)}
 .hero h1 .hl{background:var(--yellow);padding:0 .15em;border-radius:10px;box-shadow:4px 4px 0 var(--line);display:inline-block;transform:rotate(-1.5deg)}
@@ -118,7 +119,7 @@ footer{padding:40px 0;color:var(--ink-3);font-size:14px;display:flex;justify-con
 <div class="wrap">
   <header class="nav">
     <a class="brand" href="index.html"><span class="b"><svg viewBox="40 0 320 440" width="40" height="46" aria-hidden="true"><use href="#bot"/></svg></span>AQ BOT</a>
-    <nav aria-label="روابط"><a href="#demo">جرّب</a><a href="#features">المميزات</a><a href="#dash">الداش بورد</a><a class="mk" href="rewards.html">🎰 المكينة</a><a href="#faq">أسئلة</a></nav>
+    <nav aria-label="روابط"><a href="#demo">جرّب</a><a href="#features">المميزات</a><a href="#dash">الداش بورد</a><a class="mk" href="rewards.html">🎰 المكينة</a><a class="sp" href="support.html">🛟 <span>الدعم الفني</span></a><a href="#faq">أسئلة</a></nav>
     <a class="btn" href="dash.html">الداش بورد</a>
   </header>
 
