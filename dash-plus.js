@@ -263,4 +263,5 @@
   function refresh() { if (GID && auth.currentUser) op('refresh').catch(function () {}); }
   var lastG = null; setInterval(function () { if (GID !== lastG) { lastG = GID; pick = { role: null, ch: null }; if (GID) refresh(); } }, 700);
   q('#refresh').addEventListener('click', refresh);
+  window.AQP = { page: page, op: op, mk: mk, field: field, check: check, empty: empty, loading: loading, tabs: tabs, busy: busy, ask: ask, toast: function (m, b) { toast(m, b); }, roles: roles, chSel: chSel, date: date };   // لملف الإدارة والرواتب
 })();
